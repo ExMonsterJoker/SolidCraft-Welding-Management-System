@@ -569,4 +569,4 @@ Before handing this RFC to AI coding agents for implementation:
 
 2. **[Verified against `solidcraft-WARP3D`] Native Drawing Table support:** Confirmed `drawing.table.add` currently supports only `parts_list` and `revision` kinds, locking in the v1.0 fallback (rendering the Weld Map inside the docked panel + exporting CSV/SVG table blocks or sheet notes). Native 3D `weld.*` commands are noted as a future integration point.
 
-3. **Lock one pilot template** (`Piping Isometric` or `Pressure Vessel`) for Milestone 1 alongside 5 hand-calculated ASME IX (2025) golden test welds (including the `QW-200.4(b)` 13 mm coupon rule, `QW-202.2` fillet exemption, and `QW-407.1` PWHT enum).
+3. **[Locked] Pilot template for Milestone 1:** **Piping Isometric (ASME B31.3)**, backed by the 6 hand-calculated ASME IX (2025) & B31.3 golden test fixtures (`GT-01`–`GT-06` in `crates/weld-core/tests/fixtures/`, covering the `QW-200.4(b)` 13 mm coupon rule, `QW-202.2` fillet exemption, `QW-407.1` PWHT enum, GMAW short-circuiting limit, impact testing, and stale library warnings).

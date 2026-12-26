@@ -1,0 +1,154 @@
+{
+  "id": "solidcraft-welding",
+  "name": "Welding Management",
+  "version": "0.1.0",
+  "updates": {
+    "github": "ExMonsterJoker/SolidCraft-Welding-Management-System"
+  },
+  "capabilities": [
+    "commands@0.2",
+    "storage@0.1",
+    "ui@0.1",
+    "forms@0.1",
+    "dialog@0.1",
+    "design@0.1"
+  ],
+  "runtime": {
+    "module": "solidcraft-welding.wasm",
+    "data_format": 1,
+    "commands": [
+      "storage.get",
+      "storage.set",
+      "storage.patch",
+      "storage.delete_blob",
+      "storage.list",
+      "drawing.manual_weld.add",
+      "drawing.manual_weld.edit",
+      "drawing.manual_weld.inspect",
+      "drawing.manual_weld.remove",
+      "drawing.note.add",
+      "drawing.note.edit",
+      "drawing.note.delete",
+      "drawing.note.inspect",
+      "inspect.measure"
+    ],
+    "entries": [
+      {
+        "name": "open-panel",
+        "effect": "read",
+        "input_schema": {
+          "type": "object",
+          "properties": {},
+          "x-solidcraft-dialog": false
+        }
+      },
+      {
+        "name": "quick-tag-weld",
+        "effect": "edit",
+        "dialog_hook": true,
+        "input_schema": {
+          "type": "object",
+          "properties": {}
+        }
+      },
+      {
+        "name": "bulk-assign-wps",
+        "effect": "edit",
+        "input_schema": {
+          "type": "object",
+          "properties": {}
+        }
+      },
+      {
+        "name": "sync-weld-map",
+        "effect": "edit",
+        "input_schema": {
+          "type": "object",
+          "properties": {}
+        }
+      },
+      {
+        "name": "import-wps-library",
+        "effect": "edit",
+        "input_schema": {
+          "type": "object",
+          "properties": {}
+        }
+      },
+      {
+        "name": "export-boq-csv",
+        "effect": "read",
+        "input_schema": {
+          "type": "object",
+          "properties": {}
+        }
+      },
+      {
+        "name": "on-design-changed",
+        "effect": "read",
+        "host_ui": false,
+        "input_schema": {
+          "type": "object",
+          "properties": {}
+        }
+      }
+    ],
+    "listeners": [
+      {
+        "entry": "on-design-changed",
+        "on": ["design.changed", "design.links_changed"]
+      }
+    ],
+    "ribbon_groups": [
+      {
+        "label": "Welding",
+        "icon": "icons/welding.svg",
+        "entries": ["open-panel", "quick-tag-weld", "sync-weld-map", "export-boq-csv"]
+      }
+    ],
+    "permissions": {
+      "files": [
+        { "name": "wps-library", "read": true, "write": false },
+        { "name": "boq-exports", "read": false, "write": true }
+      ]
+    },
+    "limits": {
+      "fuel": 500000000,
+      "memory_mib": 64,
+      "host_calls": 256,
+      "deadline_ms": 2000
+    },
+    "ui": {
+      "ui_version": 1,
+      "panels": [
+        {
+          "id": "welding-manager",
+          "title": "Welding Management",
+          "zones": ["right", "bottom"],
+          "layout": {
+            "root": 0,
+            "nodes": [
+              {
+                "widget": {
+                  "table": {
+                    "bind": "/tabs/welds",
+                    "row_id": "id",
+                    "columns": [
+                      { "key": "id", "label": "Joint ID", "unit": null },
+                      { "key": "wps", "label": "WPS", "unit": null },
+                      { "key": "status", "label": "Status", "unit": null }
+                    ],
+                    "select": "multi",
+                    "on_select": null,
+                    "on_edit": null
+                  }
+                }
+              }
+            ]
+          }
+        }
+      ],
+      "workspaces": []
+    }
+  }
+}

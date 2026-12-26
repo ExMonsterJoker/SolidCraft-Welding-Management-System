@@ -1,0 +1,16 @@
+[package]
+name = "weld-plugin-wasm"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+repository.workspace = true
+description = "SolidCraft offline WASM Component Model adapter for weld-core"
+
+[lib]
+crate-type = ["cdylib", "rlib"]
+
+[dependencies]
+weld-core = { path = "../weld-core" }
+serde.workspace = true
+serde_json.workspace = true
+# wit-bindgen will be added in Milestone 2 for wasm32-unknown-unknown + wasm-tools component new
