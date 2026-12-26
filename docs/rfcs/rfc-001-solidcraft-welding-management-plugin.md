@@ -487,7 +487,7 @@ Keep the main document small and partition large collections as `storage@0.1` bl
 | `/header` | Top toolbar strip | Template badge (`Piping` / `Vessel` / `Structural`), `FluidService` or `ASME VIII` badge, compliance traffic light (`18 Valid · 2 Errors`), and 1-click **Sync Map** / **Export BOQ** buttons. |
 | `/tabs/welds` | Primary filterable table | Displays `Joint ID`, `Shop/Field`, `Group`, `Item A → Item B`, `WPS`, `NDT Summary`, `Length / Dia-In`, optional `UW-3 Cat`, and Red/Green status badge. |
 | `/tabs/components` | Component / BOM table | Editable `Item No.`, `Spec`, `P-No.`, `Group No.`, and `Thickness t`; editing triggers immediate re-validation of linked welds. |
-| `/tabs/procedures` | WPS / PQR QMatrix view | Lists local PQRs (with `QW-201` certification) and WPSs with qualified thickness/P-Number ranges and stale-library indicators. |
+| `/tabs/procedures` | WPS / PQR Qualification Matrix | Lists local PQRs (with `QW-201` certification) and WPSs with qualified thickness/P-Number ranges and stale-library indicators. |
 | `/tabs/boq` | Live read-only rollup | Live summary grouped by Shop vs. Field showing Joint Count, Total Dia-Inch or Length (m), NDT totals by method, and Estimated Consumable kg by AWS class. |
 | `/diagnostics` | Collapsible footer banner | Lists exact ASME IX / VIII / B31.3 clause violations (e.g., `W-004: QW-407.1 PWHT condition mismatch` or `W-007: B31.3 para. 341.3.1(a) P-No. 5A requires post-PWHT NDE`). |
 
@@ -565,8 +565,8 @@ $$
 
 Before handing this RFC to AI coding agents for implementation:
 
-1. **[Verified against `solidcraft-WARP3D`] Exact WIT & command names** verified in `crates/craft-plugin/wit/plugin.wit` (`panel-dialog-plugin`, `storage.*`, `ui.set-data`, `forms.open`, `drawing.manual_weld.{add,edit,inspect,remove}`, `drawing.note.{add,edit,delete,inspect}`, and `inspect.measure`).
+1. **[Verified against SolidCraft] Exact WIT & command names** verified in `crates/craft-plugin/wit/plugin.wit` (`panel-dialog-plugin`, `storage.*`, `ui.set-data`, `forms.open`, `drawing.manual_weld.{add,edit,inspect,remove}`, `drawing.note.{add,edit,delete,inspect}`, and `inspect.measure`).
 
-2. **[Verified against `solidcraft-WARP3D`] Native Drawing Table support:** Confirmed `drawing.table.add` currently supports only `parts_list` and `revision` kinds, locking in the v1.0 fallback (rendering the Weld Map inside the docked panel + exporting CSV/SVG table blocks or sheet notes). Native 3D `weld.*` commands are noted as a future integration point.
+2. **[Verified against SolidCraft] Native Drawing Table support:** Confirmed `drawing.table.add` currently supports only `parts_list` and `revision` kinds, locking in the v1.0 fallback (rendering the Weld Map inside the docked panel + exporting CSV/SVG table blocks or sheet notes). Native 3D `weld.*` commands are noted as a future integration point.
 
 3. **[Locked] Pilot template for Milestone 1:** **Piping Isometric (ASME B31.3)**, backed by the 6 hand-calculated ASME IX (2025) & B31.3 golden test fixtures (`GT-01`–`GT-06` in `crates/weld-core/tests/fixtures/`, covering the `QW-200.4(b)` 13 mm coupon rule, `QW-202.2` fillet exemption, `QW-407.1` PWHT enum, GMAW short-circuiting limit, impact testing, and stale library warnings).
