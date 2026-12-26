@@ -1,0 +1,284 @@
+{
+  "fixture_id": "GT-02",
+  "description": "5-error ASME IX 2025 + B31.3 non-short-circuiting compliance trap",
+  "shop_library_hashes": {},
+  "document": {
+    "schema_version": "0.3.0",
+    "project": {
+      "project_code": "PRJ-GT02",
+      "drawing_no": "ISO-4402-8IN-CRMO",
+      "drawing_rev": "0",
+      "template_type": "piping_isometric",
+      "governing_code": "ASME_IX_2025",
+      "construction_code": "ASME_B31_3",
+      "fluid_service": "normal",
+      "display_units": {
+        "length": "mm",
+        "pipe_size": "NPS",
+        "temperature": "C"
+      },
+      "numbering": {
+        "shop_prefix": "W-",
+        "field_prefix": "FW-",
+        "next_shop_seq": 3,
+        "next_field_seq": 1,
+        "zero_pad": 3
+      }
+    },
+    "components": [
+      {
+        "id": "comp_01",
+        "item_no": "01",
+        "description": "8 in Sch 80 CS Pipe",
+        "material_spec": "SA-106 Gr. B",
+        "p_number": "1",
+        "group_number": "1",
+        "nominal_thickness_mm": 12.7,
+        "nps_inches": 8.0,
+        "od_mm": 219.08,
+        "schedule": "80"
+      },
+      {
+        "id": "comp_02",
+        "item_no": "02",
+        "description": "8 in Sch 80 Cr-Mo Pipe",
+        "material_spec": "SA-335 P11",
+        "p_number": "4",
+        "group_number": "1",
+        "nominal_thickness_mm": 12.7,
+        "nps_inches": 8.0,
+        "od_mm": 219.08,
+        "schedule": "80"
+      }
+    ],
+    "groups": [],
+    "groove_presets": [
+      {
+        "id": "grv_bw_60v",
+        "code": "BW-60V-STD",
+        "joint_type": "BW",
+        "geometry": {
+          "shape": "single_v",
+          "groove_angle_deg": 60.0,
+          "bevel_angle_deg": 30.0,
+          "root_opening_mm": 2.4,
+          "root_face_mm": 1.6,
+          "depth_of_prep_mm": null,
+          "face_reinforcement_mm": 1.5,
+          "root_reinforcement_mm": 1.0,
+          "fillet_leg_mm": null,
+          "weld_metal_density_g_cm3": 7.85
+        }
+      }
+    ],
+    "pqrs": [
+      {
+        "id": "pqr_bad_a",
+        "pqr_no": "PQR-BAD-A",
+        "qualified_date": "2025-07-01",
+        "organization_name": "PT Radiant Fab",
+        "certified_by": "A. Prabowo",
+        "lab_report_no": "LAB-2025-201",
+        "base_metal_a": {
+          "material_spec": "SA-106 Gr. B",
+          "p_number": "1",
+          "group_number": "1"
+        },
+        "base_metal_b": {
+          "material_spec": "SA-106 Gr. B",
+          "p_number": "1",
+          "group_number": "1"
+        },
+        "coupon_thickness_T_mm": 10.97,
+        "preheat_min_c": 150.0,
+        "interpass_max_c": 250.0,
+        "pwht_condition": "no_pwht",
+        "impact_tested": false,
+        "single_pass_over_13mm": false,
+        "mechanical_tests_passed": true,
+        "processes": [
+          {
+            "process": "GTAW",
+            "transfer_mode": null,
+            "f_number": "6",
+            "a_number": "1",
+            "aws_classification": "ER70S-2",
+            "deposited_thickness_t_mm": 3.2,
+            "max_heat_input_kj_mm": 1.4
+          }
+        ]
+      },
+      {
+        "id": "pqr_bad_b",
+        "pqr_no": "PQR-BAD-B",
+        "qualified_date": "2025-07-02",
+        "organization_name": "PT Radiant Fab",
+        "certified_by": "A. Prabowo",
+        "lab_report_no": "LAB-2025-202",
+        "base_metal_a": {
+          "material_spec": "SA-106 Gr. B",
+          "p_number": "1",
+          "group_number": "1"
+        },
+        "base_metal_b": {
+          "material_spec": "SA-106 Gr. B",
+          "p_number": "1",
+          "group_number": "1"
+        },
+        "coupon_thickness_T_mm": 10.97,
+        "preheat_min_c": 150.0,
+        "interpass_max_c": 250.0,
+        "pwht_condition": "no_pwht",
+        "impact_tested": false,
+        "single_pass_over_13mm": false,
+        "mechanical_tests_passed": true,
+        "processes": [
+          {
+            "process": "SMAW",
+            "transfer_mode": null,
+            "f_number": "4",
+            "a_number": "1",
+            "aws_classification": "E7018",
+            "deposited_thickness_t_mm": 7.77,
+            "max_heat_input_kj_mm": 1.8
+          }
+        ]
+      }
+    ],
+    "wpss": [
+      {
+        "id": "wps_bad_02",
+        "wps_no": "WPS-BAD-02",
+        "revision": "0",
+        "status": "qualified",
+        "supporting_pqr_ids": [
+          "pqr_bad_a",
+          "pqr_bad_b"
+        ],
+        "qualified_p_number_pairs": [
+          {
+            "p_number_a": "1",
+            "p_number_b": "1",
+            "group_number_a": "1",
+            "group_number_b": "1"
+          }
+        ],
+        "qualified_base_thickness_mm": {
+          "min": 5.0,
+          "max": 21.94
+        },
+        "processes": [
+          {
+            "layer_role": "root",
+            "process": "GTAW",
+            "transfer_mode": null,
+            "supporting_pqr_id": "pqr_bad_a",
+            "f_number": "6",
+            "a_number": "1",
+            "aws_classification": "ER70S-2",
+            "max_deposited_thickness_mm": 6.4,
+            "planned_deposit_mm": 3.0,
+            "deposition_efficiency": 0.95
+          },
+          {
+            "layer_role": "fill_cap",
+            "process": "SMAW",
+            "transfer_mode": null,
+            "supporting_pqr_id": "pqr_bad_b",
+            "f_number": "4",
+            "a_number": "1",
+            "aws_classification": "E7018",
+            "max_deposited_thickness_mm": 15.54,
+            "planned_deposit_mm": null,
+            "deposition_efficiency": 0.65
+          }
+        ],
+        "preheat_min_c": 80.0,
+        "interpass_max_c": 250.0,
+        "pwht_condition": "no_pwht",
+        "impact_tested": false,
+        "source_library_hash": null
+      }
+    ],
+    "welds": [
+      {
+        "id": "weld_0002",
+        "joint_id": "W-002",
+        "status": "active",
+        "repair_of_weld_id": null,
+        "exclude_from_primary_boq": false,
+        "location": "shop",
+        "group_id": null,
+        "item_a_id": "comp_01",
+        "item_b_id": "comp_02",
+        "joint_type": "BW",
+        "wps_id": "wps_bad_02",
+        "geometry": {
+          "weld_length_mm": 688.26,
+          "length_source": "pipe_od_formula",
+          "dia_inch": 8.0,
+          "groove_preset_id": "grv_bw_60v",
+          "groove_override": null,
+          "boq_weight_basis": "preset_estimated"
+        },
+        "ndt_requirements": [
+          {
+            "method": "RT",
+            "extent_pct": 100.0,
+            "post_pwht": false,
+            "acceptance_code": "ASME B31.3"
+          }
+        ],
+        "pwht_condition": "below_lower_transformation",
+        "impact_test_required": false
+      }
+    ]
+  },
+  "expected": {
+    "diagnostics": [
+      {
+        "severity": "error",
+        "code": "E-MPROC-01",
+        "clause": "QW-200.4(b)(1)(-b)",
+        "target_id": "wps_bad_02"
+      },
+      {
+        "severity": "error",
+        "code": "E-PHT-01",
+        "clause": "QW-406.1",
+        "target_id": "wps_bad_02"
+      },
+      {
+        "severity": "error",
+        "code": "E-PNO-01",
+        "clause": "QW-403.11",
+        "target_id": "weld_0002"
+      },
+      {
+        "severity": "error",
+        "code": "E-PWHT-01",
+        "clause": "QW-407.1",
+        "target_id": "weld_0002"
+      },
+      {
+        "severity": "error",
+        "code": "E-B313-NDT-01",
+        "clause": "ASME B31.3 para. 341.3.1(a)",
+        "target_id": "weld_0002"
+      }
+    ],
+    "boq_primary": {
+      "joint_count": 1,
+      "total_dia_inch": 8.0,
+      "total_weld_length_mm": 688.26,
+      "consumables_kg": {
+        "ER70S-2": 0.1591,
+        "E7018": 0.7519
+      },
+      "ndt_length_mm": {
+        "RT": 688.26
+      }
+    },
+    "boq_repair_kg": {}
+  }
+}
