@@ -1,8 +1,9 @@
 # Roadmap & Milestones
 
-Derived from [RFC-001 v0.4](docs/rfcs/rfc-001-solidcraft-welding-management-plugin.md).
+Derived from [RFC-001 v0.5](docs/rfcs/rfc-001-solidcraft-welding-management-plugin.md) and aligned with `@AlexanderMech`'s reply on [solidcraft#24180 (comment #8089395733)](https://github.com/tangency-labs/solidcraft/issues/24180#issuecomment-8089395733) (2026-12-26).
 
 **Locked M1 Pilot Template:** Piping Isometric (`ASME B31.3`) — matches the existing `GT-01`–`GT-06` golden verification fixtures.
+**Agreed Core/Plugin Split:** Plugin owns WPS/PQR qualification & code checks; SolidCraft core owns weld numbers, symbols, weld map, and weld table. Build `weld-core` first (no ETA yet on `weld.export` additions).
 
 ---
 
@@ -22,7 +23,7 @@ Derived from [RFC-001 v0.4](docs/rfcs/rfc-001-solidcraft-welding-management-plug
 
 Implement the host-independent engineering engine in `crates/weld-core`:
 
-- [ ] `schema.rs`: `WeldingDocument` v0.3.0 structs and enums (`PwhtCondition`, `GmawTransferMode`, `FluidService`, `VesselJointCategory`, `WeldingProcess` with ISO 4063 codes). Tolerant deserialization (no `deny_unknown_fields` on persisted `.sc` storage).
+- [ ] `schema.rs`: `WeldingDocument` v0.3.0 structs and enums (`PwhtCondition`, `GmawTransferMode`, `FluidService`, `VesselJointCategory`, `WeldingProcess` with ISO 4063 codes). Tolerant deserialization (no `deny_unknown_fields` on persisted `.sc` storage) and `Option<T>` for nullable fields imported from `weld.export`.
 - [ ] `validator.rs`: Deterministic ASME IX (2025) & B31.3 rules (`E-REF-01`, `E-PQR-01`, `E-MPROC-01`, `E-PNO-01`, `E-THK-01` 6-tier `Table QW-451.1` + exemptions, `E-PASS-01`, `E-FILL-01`, `E-GMAW-01`, `E-PREHEAT-01`, `E-PWHT-01`, `E-CVN-01`, `E-B313-NDT-01`, `W-B313-EXT-01`, `E-VIII-CAT-01`, `W-LIB-01`).
 - [ ] `boq.rs`: Groove-aware cross-section area, multi-process consumable mass (kg), Dia-Inch, NDT length rollups, and repair/void exclusion subtotals.
 - [ ] `export.rs`: Deterministic CSV & JSON weld register and BOQ serializers.
@@ -55,6 +56,7 @@ Wire `crates/weld-plugin-wasm` to SolidCraft's plugin runtime:
 - [ ] Implement `dialog-provider.update-fields` for `quick-tag-weld` (≤ 5 primary fields, sticky defaults).
 - [ ] Implement ≤ 3-click `bulk-assign-wps` with qualified WPS candidates ranked first.
 - [ ] Implement `cad_bridge.rs`: `sync-weld-map` emitting native `drawing.manual_weld.*` symbols and `drawing.note.*` callouts, plus the v1.0 Weld Map fallback (docked panel + CSV/SVG export).
+- [ ] Re-check overlap with SolidCraft **W55** (weld map & sequence, `@0rdnungsamt`) and **W71** (NDT planner & inspection record) before building duplicate UI/map features.
 - [ ] Implement `on-design-changed` listener for `design.changed` and `design.links_changed`.
 
 ---
@@ -65,7 +67,12 @@ Wire `crates/weld-plugin-wasm` to SolidCraft's plugin runtime:
 - [ ] Full `PressureVessel` workflow: `UW-3` Categories A–F, `UW-12` Joint Types 1–8, and `joint_efficiency_e`.
 - [ ] `StructuralSteel` template support.
 - [ ] Add golden fixtures (`GT-07`+) covering ASME VIII Div. 1 and Structural rules.
-- [ ] Optional upgrade to `panel-dialog-plugin-v2` (bindable button `enabled` state) and integration with SolidCraft's native 3D `weld.*` commands.
+- [ ] Optional upgrade to `panel-dialog-plugin-v2` (bindable button `enabled` state) and integration adapter for SolidCraft's native 3D `weld.export` (no ETA yet):
+  - Map joined parts from a variable-length list (not fixed `Item A` / `Item B`, per `#35208` / multi-part welds) and read material/thickness from part records.
+  - Consume `joint_length_mm` + continuous deposited length (`W100`; intermittent welds already export `deposited_length_mm`).
+  - Treat the boolean field-weld flag (`W102`) as **Field vs. Unspecified** (unset does not mean explicit Shop weld).
+  - Map `PAUT`/`PMI` via the exported NDT note while core supports `VT`/`PT`/`MT`/`UT`/`RT`.
+  - Treat all nullable `weld.export` fields as optional (`Option<T>`), and re-check overlap with **W38** (filler rod & process/WPS library).
 
 ---
 

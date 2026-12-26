@@ -2,7 +2,7 @@
 
 | Field | Specification |
 | --- | --- |
-| **RFC Status** | Draft (v0.4 — SolidCraft Plugin API Compliant; ASME IX 2025 / VIII Div. 1 / B31.3 Aligned) |
+| **RFC Status** | Draft (v0.5 — Aligned with SolidCraft `#24180` Feedback) |
 | **Date** | 2026-12-26 |
 | **Plugin ID** | `solidcraft-welding` |
 | **Target Host** | SolidCraft Desktop (`crates/craft-plugin` + `crates/craft-plugin-wasm`) |
@@ -21,6 +21,17 @@ Per ASME Section IX (`QW-200.1(b)`), a legal production WPS must document *all* 
 * **Automated in v0.1:** Core metallurgical, thickness, multi-process, preheat, PWHT, impact-test, and construction-code gates (`QW-200.4(b)`, `QW-202.2/.3/.4`, `QW-403.6/.9/.11`, `QW-404.4/.5/.30/.32`, `QW-406.1/.3`, `QW-407.1/.2`, `QW-409.1/.2`, `Table QW-451.1`, `ASME VIII Div. 1 UW-3/UW-12`, and `ASME B31.3 para. 341.3.1(a)`).
 
 * **Explicitly Deferred:** Nonessential technique, electrical, and gas flow details are displayed in the UI as `"Engineer-Verified Outside Plugin"` rather than claiming full automated ASME IX certification.
+
+### Upstream Boundary (SolidCraft `#24180`)
+
+Confirmed with `@AlexanderMech` on [solidcraft#24180 (comment #8089395733)](https://github.com/tangency-labs/solidcraft/issues/24180#issuecomment-8089395733) (2026-12-26):
+
+* **Plugin owns:** WPS/PQR qualification and code-compliance checks (ASME IX, B31.3, VIII Div. 1, Structural). Code qualification is out of scope for SolidCraft core.
+* **SolidCraft core owns:** Weld numbering, 3D/drawing symbols, weld map, and weld table.
+* **Overlap watch list:** Re-evaluate plugin scope before implementing overlapping features once these core items land:
+  * **W38** (*In work*) — Filler rod and process library (including WPS and parameters).
+  * **W71** (*In work*) — NDT planner and inspection record.
+  * **W55** (*Claimed by `@0rdnungsamt`*) — Weld map and sequence (sequence on main via `#29436`; weld map still to come).
 
 ### Core Architectural Goals
 
@@ -342,7 +353,11 @@ pub enum PwhtCondition {
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Serialize, Deserialize)]
 #[serde(rename_all = "UPPERCASE")]
 pub enum NdtMethod {
-    Vt, Rt, Ut, Mt, Pt, Paut, Pmi,
+    Vt, Rt, Ut, Mt, Pt,
+    /// Not yet a native SolidCraft NDT enum; map via core's NDT note field until added.
+    Paut,
+    /// Not yet a native SolidCraft NDT enum; map via core's NDT note field until added.
+    Pmi,
 }
 
 #[derive(Debug, Clone, Serialize, Deserialize)]
@@ -450,6 +465,17 @@ pub struct NdtRequirement {
 ### Forward-Compatibility Rule
 
 Do **not** apply `#[serde(deny_unknown_fields)]` on persisted `.sc` storage structs. Use tolerant deserialization on `storage.get` / WIT `storage.get-blob` so a design saved by plugin v0.4 still opens safely in v0.3, while enforcing strict schema conformance in unit tests and external JSON imports.
+
+### Native `weld.export` Adapter Constraints (Deferred Integration)
+
+When bridging from SolidCraft's native 3D `weld.export` output (no ETA yet; build `weld-core` first), keep the adapter decoupled from the plugin's internal `WeldRecord` assumptions:
+
+* **Optional fields:** Treat every field in `weld.export` that can be `null` as `Option<T>`.
+* **Joined parts as a list:** Do not assume every weld joins exactly two parts. PR `#35208` is adding joined-part reporting to the weld builder, and multi-part welds (e.g., a spot weld through three sheets) require a list of part references rather than fixed `Item A` / `Item B` slots. Map down to pairwise `Item A` / `Item B` only inside code-check workflows that require two members.
+* **Part-owned metallurgy:** Material spec and wall thickness belong to the joined parts/components, not the weld record; look them up from the part records.
+* **Lengths (`W100`, *In testing*):** `joint_length_mm` and continuous-weld deposited length are planned under `W100`. Intermittent welds already export `deposited_length_mm`.
+* **Shop vs. Field (`W102`, *In testing*):** Core stores a boolean field-weld flag, not a Shop/Field enum. Exporting it is planned under `W102`. Treat an unset/false flag as **unspecified**, not explicitly marked as a shop weld.
+* **NDT methods:** Core supports `VT`, `PT`, `MT`, `UT`, and `RT` for now. Carry/parse `PAUT` and `PMI` via the exported NDT note field until core adds them.
 
 ## 5. Persistence (`storage@0.1`) & Atomic Transaction Lifecycle
 
@@ -570,3 +596,5 @@ Before handing this RFC to AI coding agents for implementation:
 2. **[Verified against SolidCraft] Native Drawing Table support:** Confirmed `drawing.table.add` currently supports only `parts_list` and `revision` kinds, locking in the v1.0 fallback (rendering the Weld Map inside the docked panel + exporting CSV/SVG table blocks or sheet notes). Native 3D `weld.*` commands are noted as a future integration point.
 
 3. **[Locked] Pilot template for Milestone 1:** **Piping Isometric (ASME B31.3)**, backed by the 6 hand-calculated ASME IX (2025) & B31.3 golden test fixtures (`GT-01`–`GT-06` in `crates/weld-core/tests/fixtures/`, covering the `QW-200.4(b)` 13 mm coupon rule, `QW-202.2` fillet exemption, `QW-407.1` PWHT enum, GMAW short-circuiting limit, impact testing, and stale library warnings).
+
+4. **[Confirmed upstream, `#24180#issuecomment-8089395733`] Integration sequencing & constraints:** Build pure-Rust `weld-core` first while `weld.export` additions (`#35208` joined-parts list, `W100` `joint_length_mm`, `W102` field-weld flag export) have no ETA. Re-check overlap with `W38` (filler/process/WPS library), `W55` (weld map, `@0rdnungsamt`), and `W71` (NDT planner/inspection record) before freezing `cad_bridge.rs` or native UI parity.
